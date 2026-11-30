@@ -59,3 +59,9 @@ A log of data problems I found and the choices I made.
 - **Problem:** an inner join would silently drop the revenue of uncategorised products, and the 2 untranslated categories would show NULL names.
 - **Options:** inner join and lose that revenue, label them 'Other', or keep them with a fallback label and report them separately.
 - **Chose:** left joins with COALESCE (English name, then Portuguese name, then 'Uncategorised'). Uncategorised revenue is R$178,572.55, ranked 21st, so it does not displace a top-10 category. Percentages use the revenue of all categories, including Uncategorised, as the denominator.
+
+## 10. Ranking sellers: RANK and no minimum order count (Q3)
+- **Saw:** two sellers in a state can have exactly the same revenue, and a seller with very few orders can still rank high on revenue.
+- **Problem:** ROW_NUMBER would cut tied sellers arbitrarily. DENSE_RANK would return extra rows after a tie. A minimum-order rule would answer a different question ("consistent sellers") and could leave small states empty.
+- **Options:** ROW_NUMBER, RANK or DENSE_RANK; with or without a minimum order count.
+- **Chose:** RANK over revenue within seller_state, keeping rank <= 3. Tied sellers share a rank, so a state can return more than 3 rows if the tie is at rank 3, and exactly 3 if the tie is at rank 2. No minimum order count, because the question is about revenue. The distinct order count is shown next to revenue so low-volume sellers are visible, and any such case is noted as a limitation.
