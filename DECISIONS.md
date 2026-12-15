@@ -65,3 +65,9 @@ A log of data problems I found and the choices I made.
 - **Problem:** ROW_NUMBER would cut tied sellers arbitrarily. DENSE_RANK would return extra rows after a tie. A minimum-order rule would answer a different question ("consistent sellers") and could leave small states empty.
 - **Options:** ROW_NUMBER, RANK or DENSE_RANK; with or without a minimum order count.
 - **Chose:** RANK over revenue within seller_state, keeping rank <= 3. Tied sellers share a rank, so a state can return more than 3 rows if the tie is at rank 3, and exactly 3 if the tie is at rank 2. No minimum order count, because the question is about revenue. The distinct order count is shown next to revenue so low-volume sellers are visible, and any such case is noted as a limitation.
+
+## 11. How "late" is defined, and the minimum state size (Q4)
+- **Saw:** order_estimated_delivery_date always has time 00:00:00, while delivered timestamps have a time of day. Some states have very few delivered orders (RR 41).
+- **Problem:** comparing full timestamps would mark almost every delivery on the estimated day as late. In tiny states one late order moves % late by several points.
+- **Options:** compare timestamps or dates; no minimum, or a minimum order count per state.
+- **Chose:** compare dates only (delivered::date > estimated::date), so delivery on the estimated day is on time. Show only states with at least 100 delivered orders, which drops 3 states and 188 orders.
