@@ -71,3 +71,9 @@ A log of data problems I found and the choices I made.
 - **Problem:** comparing full timestamps would mark almost every delivery on the estimated day as late. In tiny states one late order moves % late by several points.
 - **Options:** compare timestamps or dates; no minimum, or a minimum order count per state.
 - **Chose:** compare dates only (delivered::date > estimated::date), so delivery on the estimated day is on time. Show only states with at least 100 delivered orders, which drops 3 states and 188 orders.
+
+## 12. Delivery buckets and who counts as a reviewer (Q5)
+- **Saw:** days late is a whole number of days (delivered date minus estimated date). 646 delivered orders have no review.
+- **Problem:** bucket edges that overlap or leave gaps would double count or lose orders, and averaging over orders with no review is meaningless.
+- **Options:** buckets by exact days or ranges; include or exclude orders with no review.
+- **Chose:** four non-overlapping buckets (<= 0, 1-3, 4-7, 8+). Early and same-day deliveries count as on time. Averages and % 1-star use only orders with a review (95,824), and the 646 without one are reported separately.
