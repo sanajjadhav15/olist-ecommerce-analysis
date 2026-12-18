@@ -77,3 +77,9 @@ A log of data problems I found and the choices I made.
 - **Problem:** bucket edges that overlap or leave gaps would double count or lose orders, and averaging over orders with no review is meaningless.
 - **Options:** buckets by exact days or ranges; include or exclude orders with no review.
 - **Chose:** four non-overlapping buckets (<= 0, 1-3, 4-7, 8+). Early and same-day deliveries count as on time. Averages and % 1-star use only orders with a review (95,824), and the 646 without one are reported separately.
+
+## 13. Which orders count for repeat customers (Q6)
+- **Saw:** the question is about coming back, and canceled or unavailable orders are still orders someone placed.
+- **Problem:** filtering by status would answer a revenue question, and would also hide people who returned after a failed order.
+- **Options:** all orders, or only completed orders (same filter as Q2 and Q3).
+- **Chose:** all orders, using customer_unique_id as the person. A person with one canceled and one real order counts as a repeat customer, so the repeat rate is slightly generous. It is still low (3.12%), so the conclusion holds.
