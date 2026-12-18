@@ -95,3 +95,32 @@ select case when order_count = 1 then '1 order'
 from order_counts
 group by 1
 order by min(order_count);
+
+-- Step 3: share of people who came back
+-- Tests: what percentage of customers placed 2 or more orders.
+-- Found: 2,997 of 96,096 people (3.12%) placed 2 or more orders, so 96.88% bought only once.
+--        Note: 100.0 (not 100) is needed, otherwise integer division truncates the result to 3.
+with order_counts as (
+    select c.customer_unique_id,
+           count(distinct o.order_id) as order_count
+    from orders o
+    join customers c on c.customer_id = o.customer_id
+    group by c.customer_unique_id
+)
+select count(*) as people,
+       count(*) filter (where order_count >= 2) as repeat_people,
+       round(count(*) filter (where order_count >= 2) * 100.0 / count(*), 2) as pct_repeat
+from order_counts;
+
+
+/*
+Checks:
+  - Bucket counts sum to 96,096 (93,099 + 2,745 + 252): every person is in exactly one bucket.
+  - People with 2+ orders (2,997) are below the upper bound of 3,345 (99,441 - 96,096).
+  - Extra orders tie out: 2,745 (2-order group) + 600 (3+ group) = 3,345.
+  - Order counts sum to 99,441, so no order was lost or duplicated by the join.
+
+Limitations:
+  - All statuses are counted, so a person with one canceled and one real order counts as a repeat customer.
+  - The data covers about two years, so someone who would return later is counted as a one-time buyer.
+*/
