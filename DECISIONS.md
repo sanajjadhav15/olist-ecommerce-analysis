@@ -83,3 +83,9 @@ A log of data problems I found and the choices I made.
 - **Problem:** filtering by status would answer a revenue question, and would also hide people who returned after a failed order.
 - **Options:** all orders, or only completed orders (same filter as Q2 and Q3).
 - **Chose:** all orders, using customer_unique_id as the person. A person with one canceled and one real order counts as a repeat customer, so the repeat rate is slightly generous. It is still low (3.12%), so the conclusion holds.
+
+## 14. Which cohort cells to show (Q7)
+- **Saw:** cohort months run from Sep 2016 to Oct 2018, but Sep to Dec 2016 and Sep to Oct 2018 have tiny cohorts. Some cohort/month cells fall in the partial months Sep and Oct 2018.
+- **Problem:** tiny cohorts give meaningless percentages, and cells in partial months look like a retention drop when they are a data cutoff.
+- **Options:** show everything, or restrict cohorts and cells.
+- **Chose:** show cohorts Jan 2017 to Aug 2018 and months 0 to 6, and drop cells whose calendar month is after Aug 2018. Cohorts are still computed on everyone, so each person's first order is always the true first order in the data.
