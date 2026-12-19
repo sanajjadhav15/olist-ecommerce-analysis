@@ -89,3 +89,9 @@ A log of data problems I found and the choices I made.
 - **Problem:** tiny cohorts give meaningless percentages, and cells in partial months look like a retention drop when they are a data cutoff.
 - **Options:** show everything, or restrict cohorts and cells.
 - **Chose:** show cohorts Jan 2017 to Aug 2018 and months 0 to 6, and drop cells whose calendar month is after Aug 2018. Cohorts are still computed on everyone, so each person's first order is always the true first order in the data.
+
+## 15. Zero-filled month grid and size threshold (Q8)
+- **Saw:** a category with no sales in a month has no row, so LAG would compare across the gap. 8 of the 540 category-months (27 categories x 20 months) had no sales. Many of the 74 categories are tiny (the smallest earns R$283 in 20 months).
+- **Problem:** LAG across a gap can create or hide a decline, and tiny categories fall three times by noise.
+- **Options:** LAG on existing rows only, or a full category x month grid with zeros. For size: no filter, or a minimum total revenue.
+- **Chose:** a full grid with revenue 0 for months without sales (a fall to zero counts, 0 to 0 does not), and only categories with at least R$100,000 total over the 20 months (27 of 74). The cutoff is a judgement call: R$50,000 would keep 35 categories.
